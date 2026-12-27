@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>念声 AI 助手</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:25px 22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:700;letter-spacing:2px}
+.status{font-size:12px;color:#16a34a}
+main{max-width:650px;margin:55px auto;padding:20px}
+h1{font-size:36px;text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:#86868b;font-size:15px}
+.avatar{width:105px;height:105px;border-radius:50%;background:linear-gradient(135deg,#dbeafe,#c4b5fd);margin:35px auto;display:flex;align-items:center;justify-content:center;font-size:52px}
+.chat{background:white;border-radius:24px;padding:22px;min-height:230px;box-shadow:0 8px 30px #00000008}
+.msg{background:#f1f1f4;padding:13px 16px;border-radius:17px;margin-bottom:12px;font-size:14px;line-height:1.7}
+.input-area{display:flex;gap:10px;margin-top:18px}
+input{flex:1;min-width:0;border:1px solid #ddd;border-radius:25px;padding:15px;font-size:14px;outline:none}
+button{border:0;border-radius:25px;background:#007aff;color:white;padding:0 22px;font-size:14px}
+footer{text-align:center;color:#aaa;font-size:12px;margin:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">念声</div>
+<div class="status">● 在线</div>
+</header>
+<main>
+<h1>你好，我是念声</h1>
+<p class="sub">你的专属 AI 伙伴，随时陪伴你</p >
+<div class="avatar">🤖</div>
+<div class="chat" id="chat">
+<div class="msg">你好呀！我是念声，很高兴认识你。今天想聊些什么呢？</div>
+</div>
+<div class="input-area">
+<input id="message" placeholder="跟念声说点什么..." />
+<button onclick="send()">发送</button>
+</div>
+</main>
+<footer>念声 AI · 你的专属伙伴</footer>
+<script>
+function send(){
+const input=document.getElementById('message');
+const value=input.value.trim();
+if(!value)return;
+const chat=document.getElementById('chat');
+const user=document.createElement('div');
+user.className='msg';
+user.style.background='#e5f0ff';
+user.textContent=value;
+chat.appendChild(user);
+const reply=document.createElement('div');
+reply.className='msg';
+reply.textContent='我收到你的消息啦！真正的 AI 对话功能还需要连接 AI 服务，我们下一步来实现它。';
+chat.appendChild(reply);
+input.value='';
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
